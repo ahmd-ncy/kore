@@ -244,13 +244,15 @@ const LIB0=[
 ['di_halt','Développé incliné haltères','pecs',['epaules','triceps'],'h','c','6-10',2,150,'Banc à 30°. Descends au haut des pecs, pousse en arc.'],
 ['di_barre','Développé incliné barre','pecs',['epaules','triceps'],'b','c','6-10',2.5,150,'Banc à 30°, barre au haut des pecs.'],
 ['dc_halt','Développé couché haltères','pecs',['triceps','epaules'],'h','c','8-12',2,120,'Amplitude complète, haltères qui se rapprochent en haut.'],
+['dc_machine','Développé couché machine','pecs',['triceps','epaules'],'m','c','8-12',5,120,'Poignées à hauteur du milieu des pecs, omoplates serrées.'],
 ['di_machine','Développé incliné machine','pecs',['epaules','triceps'],'m','c','8-12',5,120,'Siège réglé pour que les poignées arrivent au haut des pecs.'],
 ['dips','Dips','pecs',['triceps','epaules'],'c','b','8-12',2.5,120,'Buste penché vers l\'avant pour les pecs. Note le lest (0 sans lest).'],
 ['ecarte_poulie','Écarté poulie vis-à-vis','pecs',['epaules'],'p','i','12-15',2.5,75,'Coudes fixes, serre en bas devant le bassin.'],
+['ecarte_bas','Écarté poulie bas → haut','pecs',['epaules'],'p','i','10-15',2.5,75,'Poulies basses, monte les mains vers le menton : haut des pecs.'],
 ['pec_deck','Pec deck','pecs',[],'m','i','12-15',5,75,'Coudes à hauteur d\'épaules, contrôle le retour.'],
 ['pompes','Pompes','pecs',['triceps','epaules'],'c','b','10-25',0,60,'Corps gainé, poitrine au sol.'],
 ['tractions','Tractions','dos',['biceps','avbras'],'c','b','6-10',2.5,150,'Poitrine vers la barre, descente bras tendus. Note le lest.'],
-['tirage_vert','Tirage vertical','dos',['biceps'],'p','c','8-12',2.5,120,'Tire vers le haut des pecs, buste légèrement incliné.'],
+['tirage_vert','Tirage vertical prise large','dos',['biceps'],'p','c','8-12',2.5,120,'Tire vers le haut des pecs, buste légèrement incliné.'],
 ['tirage_neutre','Tirage vertical prise neutre','dos',['biceps'],'p','c','8-12',2.5,120,'Coudes vers les hanches, pause en bas.'],
 ['rowing_barre','Rowing barre','dos',['biceps','ischios'],'b','c','8-12',2.5,120,'Buste à 45°, tire vers le nombril, sans élan.'],
 ['rowing_halt','Rowing haltère un bras','dos',['biceps'],'h','c','8-12',2,90,'Appui sur le banc, tire le coude vers la hanche.'],
@@ -272,6 +274,7 @@ const LIB0=[
 ['curl_poulie','Curl poulie','biceps',[],'p','i','10-15',2.5,60,'Tension constante, serre en haut.'],
 ['curl_pupitre','Curl pupitre','biceps',[],'m','i','10-12',5,60,'Bras à plat sur le pupitre, extension presque complète.'],
 ['ext_poulie','Extension triceps poulie','triceps',[],'p','i','10-15',2.5,60,'Coudes collés au corps.'],
+['ext_corde_bas','Extension triceps corde','triceps',[],'p','i','10-15',2.5,60,'Coudes collés, écarte la corde en bas.'],
 ['ext_corde','Extension corde au-dessus de la tête','triceps',[],'p','i','10-15',2.5,60,'Coudes fixes près de la tête, étire bien.'],
 ['barre_front','Barre au front','triceps',[],'b','i','8-12',2.5,90,'Barre vers le front, coudes fixes.'],
 ['dc_serre','Développé couché prise serrée','triceps',['pecs'],'b','c','6-10',2.5,120,'Mains largeur d\'épaules, coudes près du corps.'],
@@ -283,6 +286,7 @@ const LIB0=[
 ['leg_ext','Leg extension','quadris',[],'m','i','12-15',5,75,'Pause d\'une seconde en haut.'],
 ['goblet','Goblet squat','quadris',['fessiers'],'h','c','10-15',2,90,'Haltère contre la poitrine, coudes entre les genoux.'],
 ['sdt_roumain','Soulevé de terre roumain','ischios',['fessiers','dos'],'b','c','6-10',5,150,'Dos plat, recule les hanches, barre contre les cuisses.'],
+['sdt_roumain_h','Soulevé de terre roumain haltères','ischios',['fessiers','dos'],'h','c','8-12',2,120,'Dos plat, haltères le long des cuisses, recule les hanches.'],
 ['leg_curl_assis','Leg curl assis','ischios',[],'m','i','10-15',5,75,'Contrôle la phase retour.'],
 ['leg_curl_allonge','Leg curl allongé','ischios',[],'m','i','10-15',5,75,'Bassin collé au banc.'],
 ['hip_thrust','Hip thrust barre','fessiers',['ischios'],'b','c','8-12',5,120,'Menton rentré, pause d\'une seconde en haut.'],
@@ -316,60 +320,48 @@ const phLbl=a=>PH_ALL[a]||a;
 // balance Basic-Fit : [clé, libellé, unité, min, max]
 const COMPO=[['bfp','Masse grasse','%',3,60],['mm','Masse musculaire','kg',20,120],['mmp','Masse musculaire','%',20,90],['osp','Masse osseuse','%',1,10],['eau','Eau','%',30,80]];
 // modèle : isolation en 3 × 8-13 avec dégressif sur la dernière série
-const tplItem=([ex,sets,reps,rest])=>{const e=LIB0.find(x=>x[0]===ex);return e&&e[5]==='i'?{ex,sets:3,reps:'8-13',rest,drop:true}:{ex,sets,reps,rest}};
-const TPL={
- A:{1:{name:'Upper',walk:28,items:[['di_halt',4,'6-10',150],['tractions',4,'6-10',150],['dm_barre',3,'6-10',150],['rowing_barre',3,'8-12',120],['elev_lat',4,'12-20',75],['curl_incl',2,'10-15',75],['ext_poulie',2,'10-15',75]]},
-    2:{name:'Lower',walk:0,items:[['squat',4,'5-8',180],['sdt_roumain',3,'6-10',150],['bulgare',3,'8-12',120],['leg_curl_assis',3,'10-15',75],['mollets_debout',4,'10-15',75],['releves_jambes',3,'10-15',60]]},
-    3:{name:'Cardio',walk:30,items:[['kb_swing',3,'15-20',60],['farmer',4,'1-1',75],['dead_bug',3,'10-12',45]]},
-    4:{name:'Push',walk:28,items:[['dc_barre',4,'5-8',150],['di_machine',3,'8-12',120],['dm_halt',3,'8-12',120],['elev_lat_poulie',4,'12-20',75],['dips',3,'8-12',120],['ext_corde',3,'10-15',60]]},
-    5:{name:'Pull',walk:28,items:[['tirage_neutre',4,'8-12',120],['rowing_appuye',3,'8-12',120],['tirage_horiz',3,'10-12',90],['face_pull',3,'12-20',60],['oiseau',3,'12-20',60],['curl_ez',3,'8-12',75]]},
-    6:{name:'Legs',walk:28,items:[['presse',4,'10-15',120],['hip_thrust',3,'8-12',120],['leg_ext',3,'12-15',75],['leg_curl_allonge',3,'10-15',75],['mollets_assis',4,'12-20',60],['crunch_poulie',3,'12-15',60]]}},
- B:{1:{name:'Upper',walk:28,items:[['di_barre',4,'6-10',150],['tirage_vert',4,'8-12',120],['dm_machine',3,'8-12',120],['rowing_halt',3,'8-12',90],['elev_lat_poulie',4,'12-20',75],['curl_marteau',2,'10-12',60],['barre_front',2,'8-12',90]]},
-    2:{name:'Lower',walk:0,items:[['hack',4,'8-12',150],['sdt',3,'3-6',180],['fentes',3,'10-12',90],['leg_curl_allonge',3,'10-15',75],['mollets_debout',4,'10-15',75],['ab_wheel',3,'8-12',60]]},
-    3:{name:'Cardio',walk:30,items:[['kb_swing',3,'15-20',60],['farmer',4,'1-1',75],['planche_lat',3,'30-45',45]]},
-    4:{name:'Push',walk:28,items:[['dc_halt',4,'8-12',120],['di_halt',3,'6-10',150],['dm_barre',3,'6-10',150],['elev_lat',4,'12-20',75],['ecarte_poulie',3,'12-15',75],['dc_serre',3,'6-10',120]]},
-    5:{name:'Pull',walk:28,items:[['tractions',4,'6-10',150],['rowing_barre',3,'8-12',120],['pullover',3,'12-15',75],['reverse_deck',3,'12-20',60],['shrug',3,'10-15',60],['curl_poulie',3,'10-15',60]]},
-    6:{name:'Legs',walk:28,items:[['squat',4,'5-8',180],['hip_thrust',3,'8-12',120],['goblet',3,'10-15',90],['leg_curl_assis',3,'10-15',75],['mollets_assis',4,'12-20',60],['planche',3,'30-60',45]]}}
-};
+const tplItem=a=>{const [ex,sets,reps,rest,drop]=a;if(a.length>4)return drop?{ex,sets,reps,rest,drop:true}:{ex,sets,reps,rest};const e=LIB0.find(x=>x[0]===ex);return e&&e[5]==='i'?{ex,sets:3,reps:'8-13',rest,drop:true}:{ex,sets,reps,rest}};
+// plan de sèche (5 déc. 2026) : [id, séries, reps, repos, dégressif]. Même semaine en A et B
+const PLAN={
+ 1:{name:'Push',walk:30,items:[['di_halt',3,'6-10',150,0],['dc_machine',3,'8-12',120,0],['dm_halt',3,'8-12',120,0],['elev_lat_poulie',4,'8-13',75,1],['ecarte_bas',2,'10-15',75,0],['ext_corde_bas',3,'8-13',75,1]]},
+ 2:{name:'Pull',walk:30,items:[['tirage_vert',3,'8-12',120,0],['rowing_appuye',3,'8-12',120,0],['pullover',2,'10-15',75,0],['face_pull',3,'12-15',60,0],['curl_incl',3,'8-13',75,1],['curl_marteau',2,'10-12',60,0]]},
+ 3:{name:'Jambes + abdos',walk:30,items:[['hack',3,'6-10',150,0],['sdt_roumain_h',3,'8-12',120,0],['leg_ext',2,'10-15',75,1],['leg_curl_assis',3,'10-15',75,1],['mollets_debout',3,'10-15',60,0],['releves_jambes',3,'10-15',60,0]]},
+ 5:{name:'Épaules & Bras',walk:30,items:[['elev_lat',4,'8-13',60,1],['reverse_deck',3,'12-15',60,0],['curl_ez',3,'8-12',75,0],['ext_corde',3,'8-12',75,0],['curl_poulie',2,'10-15',60,1],['ext_poulie',2,'10-15',60,1]]},
+ 6:{name:'Haut du corps',walk:30,items:[['di_barre',3,'6-10',150,0],['tractions',3,'6-10',150,0],['rowing_halt',3,'8-12',90,0],['pec_deck',2,'10-15',75,0],['elev_lat_poulie',3,'8-13',60,1],['crunch_poulie',2,'10-15',60,0]]}};
+const TPL={A:PLAN,B:PLAN};
 // recettes : ing et how en listes courtes
 const R0={
- shawarma:{n:'Poulet shawarma, riz, légumes rôtis',cat:'prep',kcal:590,p:54,c:68,f:9,ing:['180 g de blanc de poulet cru','75 g de riz basmati cru','150 g de poivrons et oignons','50 g de yaourt grec 0 % à l\'ail','1 c. à café d\'huile','Épices shawarma'],how:['Mariner le poulet : yaourt, citron, ail, épices.','Four à 200 °C, 22 min, avec les légumes.','Riz à part.'],keep:'Frigo 3 j · congélo'},
- kafta:{n:'Kafta de bœuf, boulgour, tomates',cat:'prep',kcal:560,p:46,c:56,f:15,ing:['170 g de bœuf haché 5 %','Oignon, persil, 7 épices','70 g de boulgour cru','150 g de tomates','1 c. à café d\'huile'],how:['Former des boudins.','Four à 210 °C, 18 min, avec les tomates.','Boulgour : 2 volumes d\'eau, 12 min.'],keep:'Frigo 3 j · congélo'},
- mujaddara:{n:'Mujaddara, poulet grillé, skyr',cat:'prep',kcal:600,p:55,c:70,f:10,ing:['50 g de lentilles vertes','40 g de riz','1 oignon','7 g d\'huile','130 g de poulet','100 g de skyr'],how:['Dorer les oignons.','Lentilles 10 min, ajouter le riz, 15 min.','Poulet grillé à part.'],keep:'Frigo 3 j · congélo'},
- daoud:{n:'Daoud basha, riz',cat:'prep',kcal:550,p:42,c:65,f:11,ing:['160 g de bœuf haché 5 %','200 g de sauce tomate','Oignon, ail, cannelle','70 g de riz cru'],how:['Boulettes au four, 12 min.','Mijoter 15 min dans la sauce.'],keep:'Frigo 3 j · congélo'},
- freekeh:{n:'Freekeh au poulet et amandes',cat:'prep',kcal:535,p:50,c:57,f:9,ing:['70 g de freekeh','170 g de poulet','10 g d\'amandes effilées','Oignon, carotte, cumin, cannelle'],how:['Revenir oignon et carotte.','Freekeh + 2,5 volumes de bouillon, 25 min.','Poulet effiloché dessus.'],keep:'Frigo 3 j · congélo'},
- shorbat:{n:'Shorbat adas et poulet',cat:'prep',kcal:460,p:46,c:47,f:8,ing:['70 g de lentilles corail','Carotte, oignon','5 g d\'huile','Cumin, citron','120 g de poulet'],how:['Cuire 25 min dans 600 ml d\'eau.','Mixer, ajouter le poulet.'],keep:'Frigo 3 j · congélo'},
- kabsa:{n:'Kabsa de poulet',cat:'prep',kcal:585,p:52,c:66,f:11,ing:['180 g de haut de cuisse désossé','75 g de riz basmati','Tomate, oignon, carotte râpée','Épices kabsa','5 g d\'huile'],how:['Saisir le poulet avec les épices.','Ajouter légumes, riz et 2 volumes d\'eau.','Couvrir 18 min à feu doux.'],keep:'Frigo 3 j · congélo'},
- molokhia:{n:'Molokhia au poulet, riz',cat:'prep',kcal:520,p:50,c:58,f:8,ing:['170 g de poulet','150 g de molokhia surgelée','60 g de riz','Ail, coriandre, citron','5 g d\'huile'],how:['Pocher le poulet 15 min.','Molokhia dans le bouillon, 10 min.','Ail et coriandre poêlés à la fin.'],keep:'Frigo 3 j · congélo'},
- poisson:{n:'Poisson za\'atar, pommes de terre',cat:'we',kcal:520,p:47,c:58,f:11,ing:['220 g de colin','300 g de pommes de terre','150 g de haricots verts','8 g d\'huile d\'olive','Za\'atar, citron'],how:['Pommes de terre au four, 30 min.','Poisson 12 min sur la même plaque.'],keep:'Frais'},
- taouk:{n:'Wrap chich taouk',cat:'we',kcal:430,p:47,c:38,f:5,ing:['1 pain arabe complet','160 g de poulet mariné','40 g de yaourt à l\'ail','Crudités, cornichons'],how:['Poulet au grill, 8 min.','Rouler serré.'],keep:'Frais'},
- shakshuka:{n:'Shakshuka protéinée',cat:'we',kcal:535,p:39,c:43,f:20,ing:['3 œufs + 100 g de blancs','Poivrons, tomates, oignon','60 g de pain','5 g d\'huile'],how:['Compoter les légumes, 10 min.','Œufs dans des puits, couvrir 6 min.'],keep:'Frais'},
- fattoush:{n:'Fattoush au poulet grillé',cat:'we',kcal:440,p:47,c:31,f:11,ing:['180 g de poulet','300 g de salade','30 g de pain grillé','8 g d\'huile','Mélasse de grenade, sumac'],how:['Griller le poulet.','Assaisonner au dernier moment.'],keep:'Frais'},
- foul:{n:'Foul medames et œufs',cat:'we',kcal:515,p:31,c:52,f:16,ing:['200 g de fèves cuites','2 œufs','5 g d\'huile d\'olive','Citron, ail, cumin','40 g de pain'],how:['Chauffer et écraser les fèves.','Œufs mollets à part.'],keep:'Frais'},
- taboule:{n:'Tabbouleh XL au thon',cat:'we',kcal:415,p:44,c:36,f:9,ing:['2 bottes de persil','40 g de boulgour fin','Tomates, menthe, citron','7 g d\'huile','140 g de thon'],how:['Hacher fin.','Boulgour gonflé dans le jus, 15 min.'],keep:'Frigo 2 j'},
- oats:{n:'Overnight oats protéinés',cat:'pdj',kcal:480,p:48,c:53,f:5,ing:['60 g de flocons d\'avoine','30 g de whey','150 g de skyr','100 g de fruits rouges'],how:['5 pots le dimanche.'],keep:'Frigo 5 j'},
- omelette:{n:'Omelette labneh za\'atar',cat:'pdj',kcal:415,p:35,c:28,f:13,ing:['2 œufs + 150 g de blancs','30 g de labneh light','50 g de pain','Za\'atar'],how:['5 min à la poêle.'],keep:'Frais'},
- shaker:{n:'Shaker whey et pomme',cat:'snack',kcal:315,p:32,c:34,f:5,ing:['30 g de whey','250 ml de lait demi-écrémé','1 pomme'],how:['Après la séance.'],keep:'Sans prep'},
- muhallabia:{n:'Muhallabia protéinée',cat:'snack',kcal:295,p:30,c:28,f:5,ing:['250 ml de lait écrémé','25 g de whey vanille','15 g de maïzena','Eau de rose, 10 g de pistaches'],how:['Lait et maïzena à feu doux.','Hors du feu, ajouter la whey.','4 ramequins le dimanche.'],keep:'Frigo 4 j'},
- dattes:{n:'Skyr et 2 dattes',cat:'snack',kcal:220,p:16,c:39,f:0,ing:['150 g de skyr','2 dattes medjool'],how:['Assembler.'],keep:'Sans prep'},
- iftar:{n:'Iftar : dattes, eau, soupe',cat:'ram',kcal:390,p:24,c:68,f:4,ing:['3 dattes','50 cl d\'eau','1 bol de shorbat adas'],how:['Rompre le jeûne doucement.','Plat principal 30 min après.'],keep:'Avec le prep'}
+ shawarma:{n:'Shawarma poulet, riz, légumes rôtis',cat:'prep',kcal:620,p:56,c:75,f:8,ing:['170 g de blanc de poulet en lanières','80 g de riz basmati (cru)','200 g de poivron, courgette, oignon','5 g d\'huile d\'olive','Sauce : 80 g de skyr 0 %, ail, citron','Cumin, paprika, curcuma, 7 épices'],how:['Mariner le poulet avec les épices, le citron et 1 c. de skyr (1 h ou la veille).','Four à 220 °C, 20-25 min avec les légumes et l\'huile.','Riz à l\'eau. Sauce skyr-ail dans un petit pot à part.'],keep:'Frigo 3 j · congélo · ≈ 2,60 €'},
+ kafta:{n:'Kafta de bœuf, boulgour, salade',cat:'prep',kcal:575,p:43,c:66,f:14,ing:['150 g de bœuf haché 5 %','½ oignon râpé, persil','80 g de boulgour (cru)','200 g de tomate et concombre','5 g d\'huile d\'olive, citron','7 épices, cumin, sel'],how:['Mélanger la viande, l\'oignon essoré, le persil et les épices, former 4 bâtonnets.','Four à 220 °C, 15 min.','Boulgour : 1 volume pour 1,5 volume d\'eau bouillante, couvrir 15 min. Assaisonner la salade au moment de manger.'],keep:'Frigo 3 j · congélo · ≈ 2,50 €'},
+ mujaddara:{n:'Mujaddara, œufs, skyr-concombre',cat:'prep',kcal:700,p:49,c:75,f:21,ing:['60 g de lentilles vertes (crues)','40 g de riz (cru)','1 oignon, 7 g d\'huile','2 œufs durs','150 g de skyr, concombre râpé, menthe'],how:['Lentilles 20 min à l\'eau, puis ajouter le riz, le cumin et l\'eau, 15 min.','Oignons émincés dorés lentement à l\'huile (15 min), à mettre sur le dessus.','Œufs durs 10 min, sauce skyr-concombre à part.'],keep:'Frigo 3 j · congélo · ≈ 1,60 €'},
+ chili:{n:'Chili de bœuf aux haricots rouges',cat:'prep',kcal:610,p:44,c:84,f:8,ing:['130 g de bœuf haché 5 %','120 g de haricots rouges (boîte, rincés)','150 g de tomates concassées, poivron, oignon','70 g de riz (cru)','Cumin, paprika fumé, piment'],how:['Faire revenir l\'oignon, le poivron et l\'ail, puis ajouter le bœuf et les épices.','Ajouter les tomates et les haricots, mijoter 20 min.','Riz à part. Se congèle très bien.'],keep:'Frigo 3 j · congélo · ≈ 2,20 €'},
+ maklube:{n:'Makloubé light poulet-aubergine',cat:'prep',kcal:600,p:55,c:71,f:9,ing:['160 g de blanc de poulet en dés','75 g de riz (cru)','200 g d\'aubergine et chou-fleur','6 g d\'huile','100 g de skyr','7 épices, curcuma, cannelle'],how:['Rôtir l\'aubergine et le chou-fleur à 220 °C, 25 min.','Poulet poêlé avec le 7 épices et le curcuma. Riz cuit avec cannelle et cardamome.','En boîte : légumes, poulet, riz. Skyr à côté.'],keep:'Frigo 3 j · congélo · ≈ 2,40 €'},
+ bolo:{n:'Pâtes complètes bolognaise',cat:'prep',kcal:560,p:44,c:71,f:10,ing:['140 g de bœuf haché 5 %','90 g de pâtes complètes (crues)','200 g de coulis, oignon, carotte','Herbes de Provence, ail'],how:['Faire revenir l\'oignon et la carotte, puis le bœuf. Ajouter le coulis, mijoter 20 min.','Pâtes al dente : elles finissent de cuire au micro-ondes.'],keep:'Frigo 3 j · congélo · ≈ 2,00 €'},
+ shakshuka:{n:'Shakshuka œufs et pois chiches',cat:'we',kcal:725,p:52,c:69,f:23,ing:['3 œufs + 100 g de blancs d\'œufs','120 g de pois chiches (boîte)','250 g de tomates et poivron','1 pita complète (70 g)','Cumin, paprika'],how:['Faire revenir le poivron et l\'oignon, ajouter les tomates et les épices, 10 min.','Ajouter les pois chiches, casser les œufs et les blancs, couvrir 6-8 min.'],keep:'Frais · 15 min · ≈ 2,00 €'},
+ taboule:{n:'Taboulé protéiné au thon',cat:'we',kcal:530,p:47,c:58,f:9,ing:['1 boîte de thon au naturel (140 g égoutté)','70 g de boulgour fin (cru)','250 g de tomate, concombre, persil, menthe','7 g d\'huile d\'olive, citron'],how:['Boulgour : 15 min dans l\'eau bouillante, puis le laisser refroidir.','Hacher les légumes, ajouter le thon, le citron et l\'huile.','Se mange froid.'],keep:'Frigo 3 j · sans réchauffer · ≈ 2,00 €'},
+ oats:{n:'Overnight oats skyr-banane',cat:'pdj',kcal:546,p:40,c:80,f:7,ing:['60 g de flocons d\'avoine','250 g de skyr 0 %','150 ml de lait demi-écrémé','1 banane, cannelle'],how:['Tout mélanger le soir dans un bocal, frigo.','4 bocaux le dimanche.'],keep:'Frigo 4 j · ≈ 1,40 €'},
+ omelette:{n:'Omelette, pain complet, fruit',cat:'pdj',kcal:535,p:31,c:54,f:21,ing:['3 œufs','2 tranches de pain complet (80 g)','1 fruit'],how:['Omelette 3 min à la poêle antiadhésive, sans huile.'],keep:'Frais · week-end · ≈ 1,20 €'},
+ fbdattes:{n:'Fromage blanc et dattes',cat:'snack',kcal:210,p:23,c:30,f:0,ing:['300 g de fromage blanc 0 %','3 dattes'],how:['Avant la séance, vers 16 h 30.','Avec 30 g d\'amandes : +175 kcal, 15 g de lipides.'],keep:'Sans prep · ≈ 0,90 €'},
+ pitathon:{n:'Pita au thon et crudités',cat:'snack',kcal:310,p:33,c:37,f:3,ing:['1 pita complète','100 g de thon au naturel','Salade, tomate, citron'],how:['Se prépare le matin, se mange froide.'],keep:'À emporter · ≈ 1,30 €'},
+ oeufs:{n:'2 œufs durs et 1 pomme',cat:'snack',kcal:250,p:15,c:19,f:12,ing:['2 œufs','1 pomme'],how:['Cuire une boîte de 6 œufs le dimanche.'],keep:'Frigo 5 j · ≈ 0,70 €'},
+ skyrchoco:{n:'Skyr et chocolat noir',cat:'snack',kcal:240,p:23,c:12,f:10,ing:['200 g de skyr 0 %','20 g de chocolat noir 85 %'],how:['Le soir : protéines lentes et budget plaisir.'],keep:'Sans prep · ≈ 0,90 €'},
+ iftar:{n:'Iftar : dattes, eau, soupe de lentilles',cat:'ram',kcal:390,p:24,c:68,f:4,ing:['3 dattes','50 cl d\'eau','1 bol de soupe de lentilles corail (70 g crues, carotte, oignon, cumin)'],how:['Rompre le jeûne doucement.','Plat principal 30 min après.'],keep:'Avec le prep'}
 };
 const CATS={prep:'Meal prep',we:'Week-end',pdj:'Petit-déjeuner',snack:'Collation',ram:'Ramadan'};
 const MENUS0=[
- {m:['shawarma','kafta'],we:['shakshuka','fattoush'],shop:['Blanc de poulet 900 g','Bœuf haché 5 % 850 g','Riz basmati 400 g','Boulgour 350 g','Yaourt grec 0 % 500 g','Poivrons, courgettes, oignons 1,5 kg','Tomates 750 g','Persil 2 bottes','Ail, citrons, épices']},
- {m:['mujaddara','daoud'],we:['poisson','taouk'],shop:['Blanc de poulet 650 g','Bœuf haché 5 % 800 g','Lentilles vertes 250 g','Riz basmati 550 g','Oignons 1 kg','Sauce tomate 1 kg','Skyr 500 g','Cannelle, cumin, ail']},
- {m:['freekeh','shorbat'],we:['foul','taboule'],shop:['Blanc de poulet 1,45 kg','Freekeh 350 g','Lentilles corail 350 g','Carottes 1 kg','Oignons 6','Amandes effilées 50 g','Citrons 3','Bouillon de volaille halal']},
- {m:['kabsa','molokhia'],we:['shakshuka','taouk'],shop:['Haut de cuisse désossé 900 g','Blanc de poulet 850 g','Riz basmati 700 g','Molokhia surgelée 750 g','Tomates, oignons, carottes 1,5 kg','Coriandre, ail, citrons','Épices kabsa']}
+ {m:['shawarma','kafta'],we:['shakshuka','taboule'],shop:['Blanc de poulet 850 g','Bœuf haché 5 % halal 750 g','Riz basmati 400 g','Boulgour 400 g','Poivrons, courgettes, oignons 1 kg','Tomates, concombres 1 kg','Persil, menthe, ail, citrons']},
+ {m:['chili','mujaddara'],we:['taboule','shakshuka'],shop:['Bœuf haché 5 % halal 650 g','Haricots rouges 3 boîtes','Tomates concassées 750 g','Riz basmati 550 g','Lentilles vertes 300 g','Oignons, poivrons 1,5 kg','Concombre, menthe, ail']},
+ {m:['maklube','bolo'],we:['shakshuka','taboule'],shop:['Blanc de poulet 800 g','Bœuf haché 5 % halal 700 g','Riz basmati 400 g','Pâtes complètes 450 g','Aubergines, chou-fleur 1 kg','Coulis de tomate 1 kg','Oignons, carottes, ail']}
 ];
-const COMMON=['Flocons d\'avoine 300 g','Whey 500 g','Skyr 1,8 kg','Fruits rouges surgelés 500 g','Lait écrémé 1 L','Lait demi-écrémé 1,25 L','Maïzena, eau de rose, pistaches','Œufs 12','Pommes 7','Dattes medjool 10'];
-const PREP=[['Four à 200 °C, mariner les protéines',0],['Protéine 1 et légumes au four',22],['Féculents',12],['Protéine 2',18],['Oats et muhallabia',0],['Œufs durs',10],['Crudités',0],['10 boîtes : 6 frigo, 4 congélo',0]];
+const COMMON=['Skyr 0 % 2,7 kg','Fromage blanc 0 % 1,5 kg','Flocons d\'avoine 300 g','Lait demi-écrémé 75 cl','Bananes 5','Dattes 15','Amandes 150 g','Chocolat noir 85 % 100 g','Œufs 12','Pommes 5','Huile d\'olive, épices (stock)'];
+const PREP=[['Four à 220 °C, marinade, légumes coupés',0],['Plat 1 et légumes au four, féculents sur le feu',25],['Plat 2 au four, salade coupée',15],['Overnight oats pour 4 jours, sauce skyr-ail',0],['Œufs durs',10],['10 boîtes : 6 frigo (lun-mer), 4 congélo (jeu-ven)',0],['Vaisselle. Sortir les boîtes congelées la veille',0]];
 const GREEN=['Skyr nature et cannelle','Concombre et houmous light','1 pomme ou 1 orange','Cornichons, tomates cerises','Bœuf séché (50 g)','Thé, café, eau pétillante'];
 const LEVELS=Array.from({length:15},(_,i)=>['Niveau '+(i+1),i?Math.round(33000*Math.pow(i/14,1.6)/50)*50:0]);
 const INFO={
  rings:'Séance : séries faites sur séries prévues. Nutrition : objectifs Yazio cochés (kcal et protéines). Sommeil : heures dormies sur ta cible de 7 h.',
  nutri:'Tes objectifs viennent de ton profil. Diet break (S14, S21) : +550 kcal. Ramadan : +350 kcal, séries réduites de 30 %. Le détail des repas reste dans Yazio.',
  anti:'Déficit modéré, jamais sous 2 200 kcal. Protéines à chaque repas. 200 kcal de plaisir par jour. Repas libre le samedi soir. Après un écart, le repas suivant est normal : pas de compensation.',
- prog:'Semaine A et semaine B alternent automatiquement à partir de ta date de départ. Tu peux forcer l\'autre semaine pour la semaine en cours.',
+ prog:'Plan de sèche : Push, Pull, Jambes + abdos, Épaules & Bras, Haut du corps, avec 30 min de marche inclinée après chaque séance. La semaine A et la semaine B sont identiques ; si tu veux varier, modifie la B. Elles alternent automatiquement à partir de ta date de départ.',
  bilan:'On compare la moyenne de 7 jours d\'une semaine à l\'autre. Moins de 0,4 % deux semaines de suite : −150 kcal. Plus de 1,2 % : +150 kcal. Il faut 4 pesées minimum. Les semaines de diet break et de Ramadan ne comptent pas.',
  dp:'Double progression : quand toutes tes séries (hors dégressif) atteignent le haut de la fourchette, par exemple 3 × 13 sur 8-13, KORE te propose de monter de l\'incrément de l\'exercice et les reps repartent au bas de la fourchette. L\'incrément se règle dans la fiche de l\'exercice.',
  photos:'Mêmes conditions à chaque fois : le matin, même lumière, même distance, même pose. Silhouette pour l\'évolution globale, Muscles pour suivre un muscle précis (contracté, même angle). Les photos restent sur cet appareil. Active la synchro pour les retrouver partout (copie compressée, visible par toi seul).',
@@ -657,7 +649,7 @@ function weekCard(w,title){const a=weekSum(w);if(!a)return '';const b=weekSum(w-
   <div class="xs mut" style="margin-top:12px">Pesées ${a.wi}/${a.days} · nuits de 7 h ou plus ${a.n7}/${a.days}${b?' · flèches : par rapport à S'+(w-1):''}</div></div>`}
 const BIG5=['squat','dc_barre','tractions','sdt_roumain','dm_barre'];
 function strengthIdx(){const rows=BIG5.map(id=>{const h=exHist(id).filter(x=>x.e1>0);if(h.length<2)return null;return {id,first:h[0].e1,last:h[h.length-1].e1,p:(h[h.length-1].e1/h[0].e1-1)*100}}).filter(Boolean);if(!rows.length)return null;return {p:rows.reduce((a,r)=>a+r.p,0)/rows.length,rows}}
-function muscleVol(days=7){const from=addD(today(),-(days-1));const v={};Object.keys(MUSCLES).forEach(m=>v[m]=0);wos().filter(w=>w.date>=from).forEach(w=>w.exos.forEach(e=>{const ex=exById(e.id);const n=hv(e.sets).length;v[ex.prim]+=n;ex.sec.forEach(m=>v[m]+=n*0.5)}));return v}
+function muscleVol(days=7){const from=addD(today(),-(days-1));const v={};Object.keys(MUSCLES).forEach(m=>v[m]=0);wos().filter(w=>w.date>=from).forEach(w=>w.exos.forEach(e=>{const ex=exById(e.id);const n=hv(e.sets).length;v[ex.prim]+=n}));return v}
 
 /* ================= UI FRAMEWORK ================= */
 const ACT={};const CHG={};
@@ -704,7 +696,7 @@ function renderToday(){
   const spark=weights().filter(([d])=>diffD(t,d)<21).map(([d,x])=>[d,x]);
   const est=day?Math.round(day.items.reduce((a,it)=>a+setsAdj(it.sets,t)*(50+(it.rest||exById(it.ex).rest)),0)/60+(day.walk||0)):0;
   let sess;
-  if(!Object.keys(prog('A').days).length&&!Object.keys(prog('B').days).length)sess=`<div class="sess"><div class="lbl">Programme</div><div class="nm">Prêt à démarrer</div><div class="sm mut" style="margin-bottom:14px">Upper / Lower / Push / Pull / Legs en semaines A et B, modifiable ensuite.</div><button class="btn pri blk" data-a="tplToday">Charger le programme proposé</button><button class="btn blk ghost" style="margin-top:8px" data-a="go" data-v="train">Partir de zéro</button></div>`;
+  if(!Object.keys(prog('A').days).length&&!Object.keys(prog('B').days).length)sess=`<div class="sess"><div class="lbl">Programme</div><div class="nm">Prêt à démarrer</div><div class="sm mut" style="margin-bottom:14px">Push, Pull, Jambes, Épaules & Bras, Haut du corps, avec 30 min de marche. Modifiable ensuite.</div><button class="btn pri blk" data-a="tplToday">Charger le plan de sèche</button><button class="btn blk ghost" style="margin-top:8px" data-a="go" data-v="train">Partir de zéro</button></div>`;
   else if(!day)sess=`<div class="sess"><div class="lbl">Séance du jour</div><div class="nm">Repos</div><div class="sm mut">Semaine ${ab} · ${WD[pd(t).getDay()]}</div></div>`;
   else sess=`<div class="sess"><div class="row between"><div class="lbl">Séance du jour</div><span class="tag ${wo&&wo.done?'a':''}">${wo&&wo.done?'Terminée':'Semaine '+ab}</span></div><div class="nm">${esc(day.name||'Séance')}</div><div class="sm mut" style="margin-bottom:14px">${day.items.length} exercices · ${planned} séries · ~${est} min${day.walk?' · marche '+day.walk+' min':''}</div>
     ${wo&&wo.done?`<button class="btn blk" data-a="woOpen" data-id="${esc(wo.id)}">Voir la séance</button>`:`<button class="btn pri blk" data-a="gymStart">${ic('play')}${wo&&doneSets?'Reprendre':'Démarrer'}</button>`}</div>`;
@@ -718,7 +710,7 @@ function renderToday(){
     <button class="tile ${v.steps!=null?'ok':''}" data-a="entry" data-k="steps"><span class="lbl">Pas</span><span class="val">${v.steps!=null?(v.steps>=1000?fr(v.steps/1000,1)+'<small>k</small>':v.steps):'–'}</span></button>
     <div class="tile ${v.kcal&&v.prot?'ok':''}"><span class="lbl">Yazio</span><div class="chk2"><button class="${v.kcal?'on':''}" data-a="tog" data-k="kcal" aria-pressed="${!!v.kcal}">Kcal</button><button class="${v.prot?'on':''}" data-a="tog" data-k="prot" aria-pressed="${!!v.prot}">Prot</button></div></div>
   </div>
-  ${sess}
+  ${planBanner(!Object.keys(prog('A').days).length&&!Object.keys(prog('B').days).length)}${sess}
   ${ch.length?`<h2>Défis de la semaine <span class="lnk" style="color:var(--mut)">${g.bank} joker${g.bank>1?'s':''} · série ${g.streak} j</span></h2><div class="list">${ch.map(c=>`<div class="li"><div class="grow"><div class="row between"><span class="t sm">${esc(c.t)}</span><span class="xs ${c.ok?'acc':'mut'}">${c.ok?'Fait':c.v+'/'+c.n} · ${c.xp} XP</span></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(c.v/c.n*100)}%"></i></div></div></div>`).join('')}</div>`:''}`;
 }
 ACT.tog=el=>{const t=today();const k=el.dataset.k;const v=S.daily[t]||{};saveDay(t,{[k]:!v[k]});renderToday();renderHeader()};
@@ -747,23 +739,29 @@ function renderProgram(){
   const t=today();const cur=abFor(t);const forced=P().abForce&&P().abForce.w===wkOf(t);const other=progAB==='A'?'B':'A';
   const empty=!Object.keys(prog('A').days).length&&!Object.keys(prog('B').days).length;
   const tw=pd(t).getDay();const isCur=progAB===cur;const mon=addD(t,-((tw+6)%7)+(isCur?0:7));
-  const pv={};ORDER.forEach(wd=>{const d=dayOf(progAB,wd);if(d)d.items.forEach(it=>{const ex=exById(it.ex);pv[ex.prim]=(pv[ex.prim]||0)+it.sets;ex.sec.forEach(m=>pv[m]=(pv[m]||0)+it.sets*0.5)})});
+  const pv={};ORDER.forEach(wd=>{const d=dayOf(progAB,wd);if(d)d.items.forEach(it=>{const ex=exById(it.ex);pv[ex.prim]=(pv[ex.prim]||0)+it.sets})});
   const nS=ORDER.filter(wd=>dayOf(progAB,wd)).length;
-  $('trBody').innerHTML=`<div class="row between" style="margin-bottom:10px"><div class="seg" style="margin:0;flex:1">${['A','B'].map(k=>`<button class="${progAB===k?'on':''}" data-a="progAB" data-k="${k}">Semaine ${k}${k===cur?' · en cours':''}</button>`).join('')}</div>${INFOB('prog')}</div>
+  $('trBody').innerHTML=`${planBanner(empty)}<div class="row between" style="margin-bottom:10px"><div class="seg" style="margin:0;flex:1">${['A','B'].map(k=>`<button class="${progAB===k?'on':''}" data-a="progAB" data-k="${k}">Semaine ${k}${k===cur?' · en cours':''}</button>`).join('')}</div>${INFOB('prog')}</div>
   <div class="xs mut" style="margin:0 2px 8px">${isCur?'Cette semaine':'Semaine prochaine'} · du ${dsh(mon)} · ${nS} séance${nS>1?'s':''}</div>
   <div class="wk7">${ORDER.map((wd,i)=>{const d=dayOf(progAB,wd);return `<button class="${d?'s':''} ${isCur&&wd===tw?'td':''}" data-a="dayEdit" data-wd="${wd}" aria-label="${WD[wd]}">${WDS[wd].slice(0,1)}<b>${pd(addD(mon,i)).getDate()}</b><i></i></button>`}).join('')}</div>
   ${ORDER.map(wd=>{const d=dayOf(progAB,wd);const td=isCur&&wd===tw;
     if(!d)return `<button class="drest" data-a="dayEdit" data-wd="${wd}"><span>${WD[wd]} · Repos</span><span style="width:18px;height:18px;display:inline-grid">${ic('plus')}</span></button>`;
     const n=d.items.reduce((a,i)=>a+i.sets,0);const nd=d.items.filter(i=>i.drop).length;
     return `<button class="dcard ${td?'td':''}" data-a="dayEdit" data-wd="${wd}"><div class="row between"><span class="lbl" ${td?'style="color:var(--acc)"':''}>${WD[wd]}${td?' · aujourd’hui':''}</span><span class="chev">${ic('chev')}</span></div><div class="dn">${esc(d.name||'Séance')}</div><div class="sm mut">${esc(dayMus(d))||'Aucun exercice'}</div><div class="meta"><div><b>${d.items.length}</b>exos</div><div><b>${n}</b>séries</div><div><b>~${estMin(d)}</b>min</div>${d.walk?`<div><b>${d.walk}</b>min marche</div>`:''}${nd?`<div><b>${nd}</b>dégressifs</div>`:''}</div></button>`}).join('')}
-  ${empty?`<button class="btn pri blk" style="margin-top:12px" data-a="progTpl">Partir d'un modèle Upper / Lower / Push / Pull / Legs</button>`:volBars(pv,'Séries prévues par muscle · semaine '+progAB,'repère 10-16')}
+  ${empty?`<button class="btn pri blk" style="margin-top:12px" data-a="progTpl">Charger le plan de sèche</button>`:volBars(pv,'Séries prévues par muscle · semaine '+progAB,'séries directes · repère 10-20')}${S.state.progOld&&!DEMO?`<button class="btn blk" style="margin-top:10px" data-a="progRestore">${ic('swap')}Revenir à mon ancien programme</button>`:''}
   <div class="grid2" style="margin-top:10px"><button class="btn" data-a="progCopy">${ic('copy')}Copier ${progAB} → ${other}</button><button class="btn" data-a="abForce">${ic('swap')}${forced?'Annuler le forçage':'Cette semaine : '+(cur==='A'?'B':'A')}</button></div>`;
 }
 ACT.progAB=el=>{progAB=el.dataset.k;renderProgram()};
 ACT.abForce=()=>{const t=today();const w=wkOf(t);const p={...P()};if(p.abForce&&p.abForce.w===w)p.abForce=null;else p.abForce={w,v:abAuto(t)==='A'?'B':'A'};saveProfile(p);progAB=abFor(t);renderProgram();toast('Cette semaine : semaine '+abFor(t))};
 ACT.progCopy=()=>{const o=progAB==='A'?'B':'A';const go=()=>{saveProg(o,JSON.parse(JSON.stringify(prog(progAB))));toast(`Semaine ${progAB} copiée vers ${o}`);renderProgram()};Object.keys(prog(o).days).length?confirmSheet(`Remplacer la semaine ${o} par la semaine ${progAB} ?`,'Remplacer',go):go()};
 ACT.tplToday=()=>{ACT.progTpl();progAB=null;renderToday();renderHeader()};
-ACT.progTpl=()=>{['A','B'].forEach(ab=>{const days={};Object.entries(TPL[ab]).forEach(([wd,d])=>days[wd]={name:d.name,walk:d.walk,items:d.items.map(tplItem)});saveProg(ab,{days})});toast('Programme chargé, modifie-le librement');if(curView==='train'&&trainSeg==='prog')renderProgram()};
+// bandeau : proposer le plan de sèche à qui a déjà un programme
+function planBanner(empty){if(DEMO||empty||S.state.plan2)return '';
+  return `<div class="card" style="background:var(--accd);margin-bottom:12px"><div class="lbl acc">Plan de sèche</div><div class="t" style="font-weight:650;margin:6px 0 4px">Push · Pull · Jambes · Épaules & Bras · Haut</div><div class="xs mut" style="margin-bottom:12px">Ton programme actuel est gardé : tu pourras y revenir.</div><div class="grid2"><button class="btn" data-a="planSkip">Garder le mien</button><button class="btn pri" data-a="planLoad">Charger</button></div></div>`}
+ACT.planLoad=()=>{put('state','progOld',{A:JSON.parse(JSON.stringify(prog('A'))),B:JSON.parse(JSON.stringify(prog('B')))});ACT.progTpl();if(curView==='today'){renderToday();renderHeader()}};
+ACT.planSkip=()=>{put('state','plan2',{skip:1});if(curView==='train')renderProgram();else renderToday()};
+ACT.progRestore=()=>confirmSheet('Remettre ton ancien programme ? Le plan de sèche reste disponible dans le bandeau.','Remettre',()=>{const o=S.state.progOld;['A','B'].forEach(ab=>saveProg(ab,{days:(o[ab]&&o[ab].days)||{}}));put('state','progOld',null);put('state','plan2',null);GC=null;toast('Ancien programme remis');renderProgram()});
+ACT.progTpl=()=>{['A','B'].forEach(ab=>{const days={};Object.entries(TPL[ab]).forEach(([wd,d])=>days[wd]={name:d.name,walk:d.walk,items:d.items.map(tplItem)});saveProg(ab,{days})});put('state','plan2',{v:1});GC=null;toast('Plan de sèche chargé, modifie-le librement');if(curView==='train'&&trainSeg==='prog')renderProgram()};
 // --- éditeur de jour
 let ED=null;
 function openDayEditor(ab,wd){const p=JSON.parse(JSON.stringify(prog(ab)));ED={ab,wd,p};drawDayEditor()}
@@ -771,7 +769,7 @@ ACT.dayEdit=el=>openDayEditor(progAB,Number(el.dataset.wd));
 function edSave(){saveProg(ED.ab,ED.p)}
 function drawDayEditor(){const {ab,wd,p}=ED;const d=p.days[wd];
   const body=!d?`<div class="empty">Jour de repos</div><button class="btn pri blk" data-a="edMake">Créer une séance ce jour</button>`:`
-  <label class="fld"><span>Nom de la séance</span><input class="in" data-i="edName" value="${esc(d.name||'')}" placeholder="Upper, Push…" maxlength="30"></label>
+  <label class="fld"><span>Nom de la séance</span><input class="in" data-i="edName" value="${esc(d.name||'')}" placeholder="Push, Pull…" maxlength="30"></label>
   <h2><span class="row" style="gap:8px">Exercices ${INFOB('drop')}</span><span class="lnk" style="color:var(--mut)">séries · reps · repos (s)</span></h2>
   <div class="list" id="edList">${d.items.length?d.items.map((it,i)=>{const ex=exById(it.ex);return `<div class="itm" data-idx="${i}"><span class="drag" data-drag="${i}" aria-label="Déplacer">${ic('drag')}</span><div class="grow" style="min-width:0"><button style="text-align:left;display:block;width:100%" data-a="exOpen" data-id="${esc(it.ex)}" data-from="ed"><div class="t sm trunc" style="font-weight:600">${esc(ex.n)}</div><div class="xs mut">${esc(MUSCLES[ex.prim]||'')}</div></button>${ex.type==='x'?'':`<button class="dropT ${it.drop?'on':''}" data-a="edDrop" data-idx="${i}" aria-pressed="${!!it.drop}">↘ Dégressif</button>`}</div><input class="mini" style="width:38px" inputmode="numeric" data-c="edF" data-k="sets" data-idx="${i}" value="${it.sets}" aria-label="Séries"><input class="mini w" inputmode="text" data-c="edF" data-k="reps" data-idx="${i}" value="${esc(it.reps)}" aria-label="Répétitions"><input class="mini" inputmode="numeric" data-c="edF" data-k="rest" data-idx="${i}" value="${it.rest}" aria-label="Repos en secondes"><button class="ib" style="width:34px;height:34px;background:none;color:var(--dim)" data-a="edDel" data-idx="${i}" aria-label="Retirer">${ic('x')}</button></div>`}).join(''):'<div class="empty">Aucun exercice</div>'}</div>
   <button class="btn blk" style="margin-top:10px" data-a="edAdd">${ic('plus')}Ajouter des exercices</button>
@@ -867,7 +865,7 @@ function exEditor(id){const ex=id?exById(id):{n:'',prim:libMus!=='all'?libMus:'p
 function woStats(w){let sets=0,ton=0;w.exos.forEach(e=>{const ex=exById(e.id);(e.sets||[]).forEach(s=>{if(s.r!=null){if(!s.d)sets++;ton+=effKg(ex,s,w.date)*s.r}})});const dur=w.t0&&w.t1?Math.round((w.t1-w.t0)/60000):null;return {sets,ton,dur}}
 let histAll=false;
 function renderHistory(){const L=wos().slice().reverse();const g=game();
-  const volCard=volBars(muscleVol(),'Séries par muscle · 7 derniers jours','repère 10-16');
+  const volCard=volBars(muscleVol(),'Séries par muscle · 7 derniers jours','séries directes · repère 10-20');
   if(!L.length){$('trBody').innerHTML=`<div class="empty">Tes séances apparaîtront ici.</div>`;return}
   const wk={};L.forEach(w=>{const k=wkOf(w.date);(wk[k]=wk[k]||[]).push(w)});
   const vis=histAll?L:L.slice(0,5);let html='',cw=null;
@@ -931,8 +929,8 @@ function gRender(){const g=$('gym');if(!GS||!gWo()){closeGym();return}const wo=g
     g.innerHTML=top('Repos')+`<div class="gbody" style="text-align:center"><div class="bring">${ringSvg(1,300,14).replace('<svg','<svg id="gRing"')}<div class="c"><div class="lbl">Repos</div><div class="t" id="gRem">–</div></div></div>
       <div><div class="lbl">${GS.exDone?'Exercice terminé':'Série suivante · '+(done+1)+'/'+e.plan.sets}</div><div style="font-size:${GS.exDone?22:40}px;font-weight:700;letter-spacing:-.02em;margin-top:6px">${esc(nextTxt)}</div></div></div>
       <div class="gfoot"><button class="btn" data-a="gAdd" data-d="-15">−15 s</button><button class="btn" data-a="gAdd" data-d="15">+15 s</button><button class="btn pri" data-a="gSkip">Passer</button></div>`;gTick();
-  }else if(GS.phase==='walk'){const w=wo.walk||{};const wk=wkOf(wo.date);const plan=wo.walkPlan||25;const inc=ramOn(wo.date)||isBreak(wk)?8:wk<=13?9:wk<=20?11:12;
-    g.innerHTML=top('Cardio')+`<div class="gbody"><div><div class="lbl">Après la muscu</div><div class="gname" style="margin-top:6px">Marche inclinée</div><div class="sm mut" style="margin-top:6px">Objectif ${plan} min · ${inc} % · 5,5 km/h${wk>=15&&!isBreak(wk)?' · sac 5 à 8 kg':''}</div></div>
+  }else if(GS.phase==='walk'){const w=wo.walk||{};const wk=wkOf(wo.date);const plan=wo.walkPlan||25;const inc=wo.wd===3?7:ramOn(wo.date)||isBreak(wk)?8:wk<=8?10:wk<=16?11:12;
+    g.innerHTML=top('Cardio')+`<div class="gbody"><div><div class="lbl">Après la muscu</div><div class="gname" style="margin-top:6px">Marche inclinée</div><div class="sm mut" style="margin-top:6px">Objectif ${plan} min · ${inc} % · 5,5 km/h</div></div>
       <div class="grid2"><label class="fld"><span>Minutes</span><input class="in" id="wMin" inputmode="numeric" value="${w.min??plan}"></label><label class="fld"><span>Pente %</span><input class="in" id="wInc" inputmode="decimal" value="${w.inc??inc}"></label><label class="fld"><span>Vitesse km/h</span><input class="in" id="wSp" inputmode="decimal" value="${fr(w.sp??5.5,1)}"></label><label class="fld"><span>Sac kg</span><input class="in" id="wBag" inputmode="decimal" value="${w.bag??0}"></label></div>
       <button class="btn pri blk vbtn" data-a="gWalkDone">Terminer la séance</button><button class="btn blk" data-a="gWalkSkip">Pas de marche aujourd'hui</button></div>`;
   }else{const s=woStats(wo);const g2=game();const xp=g2.xp-(GS.xp0??g2.xp);const prs=g2.list.filter(p=>p.wid===wo.id);const pg=(g2.progs||{})[wo.id]||0;
@@ -1042,7 +1040,7 @@ function renderPrep(){const w=prepW;const mi=menuIdx(w);const m=menus()[mi];cons
   <div class="grid2">${m.m.map(k=>`<button class="card" style="text-align:left;margin:0" data-a="recOpen" data-k="${k}"><div class="lbl">Meal prep</div><div class="t" style="font-weight:600;margin-top:6px;min-height:40px">${esc(R[k]?R[k].n:'–')}</div><div class="xs mut" style="margin-top:6px">${R[k]?R[k].kcal+' kcal · '+R[k].p+' g P':''}</div></button>`).join('')}</div>
   <button class="btn ghost blk sm" style="margin-top:8px" data-a="menuNext">${ic('swap')}Changer de menu</button>
   <h2>La semaine</h2><div class="list">${weekPlan(m).map(([wd,a,b,tag])=>`<div class="li" style="min-height:52px"><span class="sm" style="width:34px;font-weight:600">${WDS[wd]}</span><div class="grow"><div class="sm trunc">${esc(a)}</div><div class="xs mut trunc">${esc(b)}</div></div><span class="tag">${tag}</span></div>`).join('')}</div>
-  <div class="xs mut" style="margin:8px 2px 0">Chaque jour : oats le matin, shaker après la séance, muhallabia le soir.</div>
+  <div class="xs mut" style="margin:8px 2px 0">Chaque jour : oats le matin, fromage blanc et dattes avant la séance, skyr et chocolat le soir.</div>
   <h2>Courses <span class="lnk" style="color:var(--mut)">${shop.filter((_,i)=>sh[i]).length}/${shop.length}</span></h2><div class="list">${shop.map((x,i)=>`<button class="li ${sh[i]?'done':''}" style="min-height:48px" data-a="shopTog" data-i="${i}"><span class="ck ${sh[i]?'on':''}">${sh[i]?ic('check',3):''}</span><span class="t sm grow" style="font-weight:500">${esc(x)}</span></button>`).join('')}</div>
   <h2>Étapes du dimanche <span class="lnk" style="color:var(--mut)">${nDone}/${PREP.length}</span></h2><div id="ptBar"></div><div class="list">${PREP.map(([t2,mn],i)=>`<div class="li ${st.s&&st.s[i]?'done':''}" style="min-height:52px"><button data-a="prepTog" data-i="${i}" aria-label="Cocher"><span class="ck ${st.s&&st.s[i]?'on':''}">${st.s&&st.s[i]?ic('check',3):''}</span></button><span class="t sm grow" style="font-weight:500">${esc(t2)}</span>${mn?`<button class="btn sm" data-a="ptGo" data-i="${i}">${ic('timer')}${mn} min</button>`:''}</div>`).join('')}</div>`;
   drawPT()}
